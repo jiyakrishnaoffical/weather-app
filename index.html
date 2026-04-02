@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌦️ Weather Web Application</title>
+    <meta name="description" content="A simple, modern, and clean weather application to check real-time weather information for any city.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Card -->
+        <div class="weather-card">
+            <div class="header">
+                <h1>Weather</h1>
+                <div class="search-box">
+                    <input type="text" id="city-input" placeholder="Enter city name..." autocomplete="off" />
+                    <button id="search-btn" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div id="loading" class="state-container hidden">
+                <div class="spinner"></div>
+                <p>Fetching weather data...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error" class="state-container error-state hidden">
+                <i class="fa-solid fa-circle-exclamation error-icon"></i>
+                <p id="error-message">City not found. Please try again.</p>
+            </div>
+
+            <!-- Setup Instructions State (if running on file:// without a server to read .env) -->
+            <div id="setup-warning" class="state-container warning-state hidden">
+                <i class="fa-solid fa-triangle-exclamation error-icon"></i>
+                <p>Failed to load API key. If you are opening this file directly, please use a local server (like VS Code Live Server) to allow fetching the .env file.</p>
+            </div>
+
+            <!-- Weather Info Display -->
+            <div id="weather-info" class="weather-info hidden">
+                <div class="main-temp-section">
+                    <div class="weather-icon-container">
+                        <img id="weather-icon" src="" alt="Weather Icon" />
+                    </div>
+                    <div class="temp-details">
+                        <h2 id="city-name" class="city-name">--</h2>
+                        <div class="temp"><span id="temperature">--</span>°C</div>
+                        <div class="condition" id="weather-condition">--</div>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <i class="fa-solid fa-droplet"></i>
+                        <div class="detail-text">
+                            <span class="label">Humidity</span>
+                            <span class="value" id="humidity">--%</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="fa-solid fa-wind"></i>
+                        <div class="detail-text">
+                            <span class="label">Wind Speed</span>
+                            <span class="value" id="wind-speed">-- km/h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
