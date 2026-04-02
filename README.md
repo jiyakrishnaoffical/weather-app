@@ -1,6 +1,8 @@
 # 🌦️ Weather Web Application
 
 ## 📌 Overview
+**🌐 Live Demo:** [View Application](https://gentle-churros-43e55d.netlify.app/)
+
 This project is a simple Weather Web Application that allows users to check real-time weather information for any city. It fetches live data from the free, open-source **Open-Meteo** API and displays key details in a clean and user-friendly interface.
 
 ---
@@ -48,6 +50,9 @@ WEATHER_URL=https://api.open-meteo.com/v1/forecast
 ---
 
 ## 📷 Output
+
+![Weather App Prototype](img/12.png)
+
 - Displays real-time weather data
 - Clean UI with dynamic updates
 
